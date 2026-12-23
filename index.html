@@ -213,6 +213,9 @@ body.print .pool{box-shadow:0 0 0 1px var(--accent) inset}
 .fsel{flex:none;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:2px;padding:7px 8px;max-width:46vw}
 .fsel.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .fsel:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* 絞り込みは横に流さず、3つずつ2段に並べる（見切れ防止・2026-12-24） */
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding-bottom:0}
+.chips .chip,.chips .fsel{width:100%;max-width:none;min-width:0;box-sizing:border-box;text-align:center;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding:8px 6px}
 body.print .chips{display:none}
 /* ===== 指示書スタイル：黒い帯／集荷＝青／納品＝緑／内容＝黄 ===== */
 .job.kj{padding:0 0 14px;gap:0;border:1.5px solid #0F2A4D;border-top:1.5px solid #0F2A4D;border-radius:6px;overflow:hidden;box-shadow:none}
